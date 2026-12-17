@@ -1,0 +1,10 @@
+rules_version = '2';
+service firebase.storage {
+  match /b/{bucket}/o {
+    // Public site imagery is deployed from /public, not uploaded here by default.
+    // Deny all Firebase Storage access until a concrete use case is approved.
+    match /{allPaths=**} {
+      allow read, write: if false;
+    }
+  }
+}

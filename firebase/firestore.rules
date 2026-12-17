@@ -1,0 +1,71 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function userPath() {
+      return /databases/$(database)/documents/users/$(request.auth.uid);
+    }
+
+    function isActiveUser() {
+      return isSignedIn()
+        && exists(userPath())
+        && get(userPath()).data.disabled == false;
+    }
+
+    function isActiveAdmin() {
+      return isActiveUser()
+        && get(userPath()).data.role == 'admin'
+        && request.auth.token.email_verified == true
+        && request.auth.token.firebase.sign_in_second_factor != null;
+    }
+
+    function isActiveStaff() {
+      return isActiveUser()
+        && get(userPath()).data.role == 'staff';
+    }
+
+    // Users collection: self or MFA-verified active admin can read; all writes server-only via Admin SDK
+    match /users/{uid} {
+      allow read: if isActiveAdmin() || (isActiveUser() && request.auth.uid == uid);
+      allow write: if false;
+    }
+
+    // Enquiries: active admin reads all (including soft-deleted); active staff reads non-deleted only.
+    // All creates, updates, soft deletes, restorations, and merges happen through authenticated /api/* endpoints.
+    match /enquiries/{enquiryId} {
+      allow read: if isActiveAdmin() || (isActiveStaff() && resource.data.isDeleted == false);
+      allow write: if false;
+    }
+
+    // Enquiry activity audit trail: strictly append-only via server Admin SDK; immutable to all clients.
+    match /enquiry_activity/{activityId} {
+      allow read: if isActiveAdmin() || isActiveStaff();
+      allow write: if false;
+    }
+
+    // Duplicate reviews: readable by active staff/admin; mutations strictly server-side.
+    match /duplicate_reviews/{reviewId} {
+      allow read: if isActiveAdmin() || isActiveStaff();
+      allow write: if false;
+    }
+
+    // System settings (e.g. staff permissions policy): readable by active staff/admin; Admin API writes only.
+    match /system_settings/{settingId} {
+      allow read: if isActiveAdmin() || isActiveStaff();
+      allow write: if false;
+    }
+
+    // Server-side rate limit buckets: strictly inaccessible from browser clients.
+    match /rate_limits/{bucketId} {
+      allow read, write: if false;
+    }
+
+    // Default deny for any other collection or path.
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}
