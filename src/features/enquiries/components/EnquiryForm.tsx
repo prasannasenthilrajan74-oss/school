@@ -16,6 +16,7 @@ interface EnquiryFormProps {
   heading?: string;
 }
 
+/** Collects and validates the family's admission enquiry before submission. */
 export function EnquiryForm({
   source,
   defaultClass = "",
@@ -40,6 +41,7 @@ export function EnquiryForm({
     enquiryCode?: string;
   } | null>(null);
 
+  /** Validates locally, submits the enquiry, and reports the result accessibly. */
   async function handleSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
     setSubmitResult(null);
@@ -108,19 +110,11 @@ export function EnquiryForm({
 
   return (
     <div className="form-card" id="enquiry-form">
-      <h3
-        style={{
-          fontFamily: "var(--font-serif)",
-          color: "var(--color-navy)",
-          fontSize: "24px",
-          margin: "0 0 6px",
-        }}
-      >
-        {heading}
-      </h3>
-      <p style={{ color: "var(--color-ink-muted)", fontSize: "14px", margin: "0 0 20px" }}>
-        Share your child&apos;s prospective grade and contact details. Our admissions team
-        responds during school office hours (Mon–Sat, 8:30 AM – 6:00 PM).
+      <span className="meta-label">Start an enquiry</span>
+      <h3 className="form-title">{heading}</h3>
+      <p className="form-intro">
+        Tell us the grade you are considering. Our admissions team will follow up during
+        office hours.
       </p>
 
       {submitResult && (
@@ -265,8 +259,8 @@ export function EnquiryForm({
             <textarea
               id={`message-${source}`}
               name="message"
-              rows={4}
-              placeholder="Share questions about admission availability, campus visit timing, transport routes, or Senior Secondary streams."
+              rows={3}
+              placeholder="What would you like to know about admissions or campus visits?"
               className={errors.message ? "form-textarea has-error" : "form-textarea"}
               value={message}
               onChange={(e) => setMessage(e.target.value)}

@@ -269,43 +269,46 @@ export function HomePage() {
       </section>
 
       {/* 6. Admissions Enquiry Intake */}
-      <section className="section section-surface" id="home-enquiry">
+      <section className="section section-surface enquiry-section" id="home-enquiry">
         <div
           ref={enquiryReveal.ref}
           data-visible={enquiryReveal.visible}
           className="container enquiry-layout reveal-block"
         >
-          <div>
+          <div className="enquiry-intro">
+            <span className="meta-label">Admissions · Campus visits</span>
             <h2 className="section-heading">Admissions &amp; Campus Visits</h2>
-            <p className="section-lead" style={{ marginBottom: "24px" }}>
+            <p className="section-lead enquiry-lead">
               Submit an online enquiry for {SCHOOL_INFO.academicYearOptions.join(" or ")}{" "}
               admissions. Every submission receives a unique reference code for follow-up.
             </p>
 
-            <div className="ruled-list" style={{ marginBottom: "24px" }}>
-              <div className="ruled-row">
-                <span className="ruled-key">Address</span>
-                <span style={{ fontSize: "14.5px", color: "var(--color-ink)" }}>
+            <div className="ruled-list enquiry-facts">
+              <div className="ruled-row enquiry-fact">
+                <span className="ruled-key">Visit us</span>
+                <span className="enquiry-fact-value">
                   {SCHOOL_INFO.address.full}
                 </span>
               </div>
-              <div className="ruled-row">
-                <span className="ruled-key">Telephone</span>
-                <span className="mono-tabular" style={{ fontSize: "14px" }}>
-                  {SCHOOL_INFO.contact.phones.join(" / ")}
+              <div className="ruled-row enquiry-fact">
+                <span className="ruled-key">Call us</span>
+                <span className="enquiry-phone-list">
+                  {SCHOOL_INFO.contact.phones.map((phone) => (
+                    <a key={phone} href={"tel:" + phone.replace(/ /g, "")}>{phone}</a>
+                  ))}
                 </span>
               </div>
-              <div className="ruled-row">
-                <span className="ruled-key">Office Hours</span>
-                <span style={{ fontSize: "14.5px" }}>{SCHOOL_INFO.contact.officeHours}</span>
+              <div className="ruled-row enquiry-fact">
+                <span className="ruled-key">Office</span>
+                <span className="enquiry-fact-value">{SCHOOL_INFO.contact.officeHours}</span>
               </div>
-              <div className="ruled-row">
-                <span className="ruled-key">Campus Tours</span>
-                <span style={{ fontSize: "14.5px" }}>{SCHOOL_INFO.contact.campusTourHours}</span>
+              <div className="ruled-row enquiry-fact">
+                <span className="ruled-key">Campus tours</span>
+                <span className="enquiry-fact-value">{SCHOOL_INFO.contact.campusTourHours}</span>
               </div>
             </div>
 
-            <div style={{ display: "flex", gap: "18px", flexWrap: "wrap" }}>
+            <div className="enquiry-resource-links">
               <Link className="text-link-arrow" to="/admissions">
                 Documents &amp; fee reference
                 <ArrowRight size={14} />
