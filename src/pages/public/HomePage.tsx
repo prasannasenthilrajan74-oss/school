@@ -1,20 +1,75 @@
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { Link } from "react-router-dom";
-import { ArrowRight } from "lucide-react";
+import { ArrowRight, X } from "lucide-react";
 import { SCHOOL_INFO } from "../../data/schoolInfo";
 import { SCHOOL_MEDIA } from "../../data/media";
 import { PlaceholderMedia } from "../../components/ui/PlaceholderMedia";
 import { EnquiryForm } from "../../features/enquiries/components/EnquiryForm";
 import { useReveal } from "../../hooks/useReveal";
 
+let hasShownEnrollPrompt = false;
+
+/** Presents the enrollment promotion once after the home page has settled. */
 export function HomePage() {
   const [selectedStageIndex, setSelectedStageIndex] = useState(0);
+  const [isEnrollPromptOpen, setIsEnrollPromptOpen] = useState(false);
+  const dialogRef = useRef<HTMLDivElement | null>(null);
+  const closeButtonRef = useRef<HTMLButtonElement | null>(null);
   const activeStage = SCHOOL_INFO.academicStages[selectedStageIndex];
 
   const visionReveal = useReveal();
   const wingsReveal = useReveal();
   const facilitiesReveal = useReveal();
   const enquiryReveal = useReveal();
+
+  useEffect(() => {
+    if (hasShownEnrollPrompt) return;
+
+    const promptTimer = window.setTimeout(() => {
+      hasShownEnrollPrompt = true;
+      setIsEnrollPromptOpen(true);
+    }, 6500);
+
+    return () => window.clearTimeout(promptTimer);
+  }, []);
+
+  useEffect(() => {
+    if (!isEnrollPromptOpen) return;
+
+    const previousFocus = document.activeElement;
+    const previousOverflow = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+    closeButtonRef.current?.focus();
+
+    const handleDialogKeyDown = (event: KeyboardEvent) => {
+      if (event.key === "Escape") {
+        setIsEnrollPromptOpen(false);
+        return;
+      }
+
+      if (event.key !== "Tab" || !dialogRef.current) return;
+      const controls = dialogRef.current.querySelectorAll<HTMLElement>(
+        "a[href], button:not(:disabled)"
+      );
+      const firstControl = controls.item(0);
+      const lastControl = controls.item(controls.length - 1);
+
+      if (event.shiftKey && document.activeElement === firstControl) {
+        event.preventDefault();
+        lastControl?.focus();
+      } else if (!event.shiftKey && document.activeElement === lastControl) {
+        event.preventDefault();
+        firstControl?.focus();
+      }
+    };
+
+    document.addEventListener("keydown", handleDialogKeyDown);
+    return () => {
+      document.removeEventListener("keydown", handleDialogKeyDown);
+      document.body.style.overflow = previousOverflow;
+      if (previousFocus instanceof HTMLElement) previousFocus.focus();
+    };
+  }, [isEnrollPromptOpen]);
 
   const stageAsset =
     activeStage.id === "kindergarten"
@@ -29,6 +84,62 @@ export function HomePage() {
 
   return (
     <>
+      {isEnrollPromptOpen && (
+        <div
+          className="enroll-prompt-backdrop"
+          onMouseDown={(event) => {
+            if (event.target === event.currentTarget) setIsEnrollPromptOpen(false);
+          }}
+        >
+          <div
+            ref={dialogRef}
+            className="enroll-prompt"
+            role="dialog"
+            aria-modal="true"
+            aria-labelledby="enroll-prompt-title"
+          >
+            <img
+              className="enroll-prompt-photo"
+              src={SCHOOL_MEDIA.vibgyorAnnualDay.src}
+              alt={SCHOOL_MEDIA.vibgyorAnnualDay.alt}
+              loading="lazy"
+            />
+            <div className="enroll-prompt-copy">
+              <button
+                ref={closeButtonRef}
+                type="button"
+                className="enroll-prompt-close"
+                aria-label="Close enrollment offer"
+                onClick={() => setIsEnrollPromptOpen(false)}
+              >
+                <X size={20} />
+              </button>
+              <span className="meta-label">Admissions are open</span>
+              <h2 id="enroll-prompt-title">A bright start for your child.</h2>
+              <p>
+                Explore admissions for {SCHOOL_INFO.academicYearOptions.join(" and ")}.
+                Our team is ready to help you find the right class and plan a campus visit.
+              </p>
+              <div className="enroll-prompt-actions">
+                <Link
+                  className="btn btn-primary"
+                  to="/contact#enquiry-form"
+                  onClick={() => setIsEnrollPromptOpen(false)}
+                >
+                  Enroll Now <ArrowRight size={16} />
+                </Link>
+                <Link
+                  className="enroll-prompt-secondary"
+                  to="/admissions"
+                  onClick={() => setIsEnrollPromptOpen(false)}
+                >
+                  Explore admissions
+                </Link>
+              </div>
+            </div>
+          </div>
+        </div>
+      )}
       {/* 1. Full-Bleed Photographic Hero with Editorial Diptych */}
       <section className="hero-backdrop">
         <div className="container hero-split">

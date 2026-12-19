@@ -156,6 +156,16 @@ textarea {
   to { opacity: 1; transform: translateY(0) scale(1); }
 }
 
+@keyframes promptFadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes promptRiseIn {
+  from { opacity: 0; transform: translateY(18px) scale(0.985); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+
 @keyframes splashTrack {
   from { transform: scaleX(0); }
   to { transform: scaleX(1); }
@@ -183,7 +193,7 @@ textarea {
   flex-direction: column;
   align-items: center;
   gap: 14px;
-  animation: splashLogoIn 0.8s var(--ease-editorial) both;
+  animation: splashLogoIn 1.45s var(--ease-editorial) both;
 }
 
 .home-splash-logo {
@@ -212,7 +222,112 @@ textarea {
   height: 100%;
   background: var(--color-accent-gold);
   transform-origin: left;
-  animation: splashTrack 1.25s var(--ease-editorial) both;
+  animation: splashTrack 2.25s var(--ease-editorial) both;
+}
+
+.enroll-prompt-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 90;
+  display: grid;
+  place-items: center;
+  padding: 24px;
+  background: rgba(8, 21, 45, 0.68);
+  backdrop-filter: blur(5px);
+  animation: promptFadeIn 0.35s ease both;
+}
+
+.enroll-prompt {
+  position: relative;
+  display: grid;
+  grid-template-columns: 1.05fr 0.95fr;
+  width: min(860px, 100%);
+  max-height: min(680px, calc(100vh - 48px));
+  overflow: auto;
+  background: var(--color-surface);
+  border: 1px solid rgba(255, 255, 255, 0.75);
+  border-radius: 6px;
+  box-shadow: 0 30px 90px rgba(3, 11, 26, 0.32);
+  animation: promptRiseIn 0.65s var(--ease-editorial) both;
+}
+
+.enroll-prompt-photo {
+  width: 100%;
+  height: 100%;
+  min-height: 420px;
+  object-fit: cover;
+  object-position: center;
+  background: var(--color-bg-alt);
+}
+
+.enroll-prompt-copy {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: flex-start;
+  padding: clamp(30px, 4.5vw, 54px);
+}
+
+.enroll-prompt-close {
+  position: absolute;
+  top: 14px;
+  right: 14px;
+  display: grid;
+  place-items: center;
+  width: 42px;
+  height: 42px;
+  padding: 0;
+  color: var(--color-navy);
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: 50%;
+  cursor: pointer;
+}
+
+.enroll-prompt-copy .meta-label {
+  margin: 0 0 12px;
+}
+
+.enroll-prompt-copy h2 {
+  max-width: 12ch;
+  margin: 0 0 14px;
+  color: var(--color-navy);
+  font-family: var(--font-serif);
+  font-size: clamp(30px, 3.2vw, 42px);
+  font-weight: 500;
+  line-height: 1.08;
+  letter-spacing: -0.025em;
+}
+
+.enroll-prompt-copy p {
+  margin: 0;
+  color: var(--color-ink-muted);
+  font-size: 14.5px;
+  line-height: 1.75;
+}
+
+.enroll-prompt-actions {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 14px;
+  width: 100%;
+  margin-top: 28px;
+}
+
+.enroll-prompt-actions .btn {
+  min-height: 48px;
+  padding-inline: 22px;
+}
+
+.enroll-prompt-secondary {
+  color: var(--color-navy);
+  font-size: 13.5px;
+  font-weight: 600;
+  text-decoration: underline;
+  text-decoration-color: var(--color-accent-gold);
+  text-underline-offset: 4px;
 }
 
 .hero-animate-1 {
@@ -1433,7 +1548,9 @@ textarea {
 
   .home-splash,
   .home-splash-content,
-  .home-splash-track span {
+  .home-splash-track span,
+  .enroll-prompt-backdrop,
+  .enroll-prompt {
     animation: none;
     transition: none;
   }
@@ -1493,5 +1610,66 @@ textarea {
 
   .form-card {
     padding: 24px 20px;
+  }
+
+  .enroll-prompt-backdrop {
+    align-items: center;
+    padding: 12px;
+  }
+
+  .enroll-prompt {
+    grid-template-columns: 1fr;
+    grid-template-rows: clamp(150px, 24vh, 210px) auto;
+    width: min(480px, 100%);
+    max-height: calc(100dvh - 24px);
+    border-radius: 5px;
+  }
+
+  .enroll-prompt-photo {
+    min-height: 0;
+    height: 100%;
+    object-position: center 38%;
+  }
+
+  .enroll-prompt-copy {
+    padding: 24px 22px 26px;
+  }
+
+  .enroll-prompt-close {
+    top: 12px;
+    right: 12px;
+    width: 40px;
+    height: 40px;
+  }
+
+  .enroll-prompt-copy .meta-label {
+    margin: 0 46px 8px 0;
+  }
+
+  .enroll-prompt-copy h2 {
+    max-width: 16ch;
+    margin-bottom: 9px;
+    font-size: clamp(28px, 8vw, 34px);
+  }
+
+  .enroll-prompt-copy p {
+    font-size: 13.5px;
+    line-height: 1.6;
+  }
+
+  .enroll-prompt-actions {
+    align-items: stretch;
+    gap: 12px;
+    margin-top: 18px;
+  }
+
+  .enroll-prompt-actions .btn {
+    width: 100%;
+    min-height: 50px;
+  }
+
+  .enroll-prompt-secondary {
+    align-self: center;
+    padding: 6px;
   }
 }
