@@ -45,9 +45,9 @@ export const SCHOOL_MEDIA: Record<string, MediaAsset> = {
   scienceLabPractical: {
     id: "science-lab-practical",
     src: "/images/facilities/science-lab-practical.jpg",
-    alt: "Senior students performing hands-on chemistry laboratory experiments in uniform",
-    caption: "Senior Secondary Science Laboratory Practicals",
-    category: "facilities",
+    alt: "Young student practicing hands-on learning with colorful classroom blocks",
+    caption: "Hands-on Early Years Learning",
+    category: "school",
     orientation: "portrait",
     focalPosition: "top",
   },

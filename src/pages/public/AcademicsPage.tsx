@@ -19,7 +19,6 @@ export function AcademicsPage() {
 
       <section className="section">
         <div className="container grid-2" style={{ alignItems: "center" }}>
-          <PlaceholderMedia asset={SCHOOL_MEDIA.physicsLabBalance} ratio="3x4" />
           <div>
             <h2 className="section-heading">Classroom Instruction &amp; Practical Labs</h2>
             <p style={{ color: "var(--color-ink-muted)", marginBottom: "18px" }}>
@@ -45,6 +44,7 @@ export function AcademicsPage() {
               </div>
             </div>
           </div>
+          <PlaceholderMedia asset={SCHOOL_MEDIA.vrLibraryHall} ratio="16x9" />
         </div>
       </section>
 

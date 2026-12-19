@@ -73,14 +73,14 @@ export function HomePage() {
 
   const stageAsset =
     activeStage.id === "kindergarten"
-      ? SCHOOL_MEDIA.kindergartenLearning
+      ? SCHOOL_MEDIA.scienceLabPractical
       : activeStage.id === "primary"
         ? SCHOOL_MEDIA.studentsCampusTurf
         : activeStage.id === "middle"
           ? SCHOOL_MEDIA.vrLibraryHall
           : activeStage.id === "secondary"
             ? SCHOOL_MEDIA.physicsLabBalance
-            : SCHOOL_MEDIA.scienceLabPractical;
+            : SCHOOL_MEDIA.chessTournament;
 
   return (
     <>
@@ -115,25 +115,18 @@ export function HomePage() {
                 <X size={20} />
               </button>
               <span className="meta-label">Admissions are open</span>
-              <h2 id="enroll-prompt-title">A bright start for your child.</h2>
+              <h2 id="enroll-prompt-title">Find your next steps.</h2>
               <p>
-                Explore admissions for {SCHOOL_INFO.academicYearOptions.join(" and ")}.
-                Our team is ready to help you find the right class and plan a campus visit.
+                Applications are open for {SCHOOL_INFO.academicYearOptions.join(" and ")}.
+                Visit our Admissions page for class options, documents, and next steps.
               </p>
               <div className="enroll-prompt-actions">
                 <Link
                   className="btn btn-primary"
-                  to="/contact#enquiry-form"
-                  onClick={() => setIsEnrollPromptOpen(false)}
-                >
-                  Enroll Now <ArrowRight size={16} />
-                </Link>
-                <Link
-                  className="enroll-prompt-secondary"
                   to="/admissions"
                   onClick={() => setIsEnrollPromptOpen(false)}
                 >
-                  Explore admissions
+                  Go to Admissions <ArrowRight size={16} />
                 </Link>
               </div>
             </div>
@@ -181,8 +174,8 @@ export function HomePage() {
             </div>
             <div className="hero-photo-mat">
               <img
-                src={SCHOOL_MEDIA.scienceLabPractical.src}
-                alt={SCHOOL_MEDIA.scienceLabPractical.alt}
+                src={SCHOOL_MEDIA.physicsLabBalance.src}
+                alt={SCHOOL_MEDIA.physicsLabBalance.alt}
                 style={{ objectPosition: "center 15%", minHeight: "340px" }}
               />
             </div>
