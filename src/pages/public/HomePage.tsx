@@ -169,14 +169,14 @@ export function HomePage() {
               <img
                 src={SCHOOL_MEDIA.chessTournament.src}
                 alt={SCHOOL_MEDIA.chessTournament.alt}
-                style={{ objectPosition: "center 15%", minHeight: "340px" }}
+                style={{ objectPosition: "center 15%" }}
               />
             </div>
             <div className="hero-photo-mat">
               <img
                 src={SCHOOL_MEDIA.physicsLabBalance.src}
                 alt={SCHOOL_MEDIA.physicsLabBalance.alt}
-                style={{ objectPosition: "center 15%", minHeight: "340px" }}
+                style={{ objectPosition: "center 15%" }}
               />
             </div>
           </div>

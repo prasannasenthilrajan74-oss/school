@@ -144,7 +144,7 @@ export function LoginPage() {
 
   return (
     <section className="section">
-      <div className="container" style={{ maxWidth: "520px" }}>
+      <div className="container login-card-shell">
         <div className="form-card">
           <div style={{ display: "flex", alignItems: "center", gap: "8px", marginBottom: "6px" }}>
             <Lock size={17} color="#0f2347" />
@@ -152,14 +152,7 @@ export function LoginPage() {
               Internal Portal · {SCHOOL_INFO.name}
             </span>
           </div>
-          <h1
-            style={{
-              fontFamily: "var(--font-serif)",
-              fontSize: "28px",
-              color: "var(--color-navy)",
-              margin: "0 0 8px",
-            }}
-          >
+          <h1 className="login-title">
             Staff &amp; Admin Sign-In
           </h1>
           <p style={{ color: "var(--color-ink-muted)", fontSize: "14px", margin: "0 0 20px" }}>
@@ -205,7 +198,7 @@ export function LoginPage() {
                   admin dashboard.
                 </div>
               </div>
-              <div style={{ display: "flex", gap: "10px", flexWrap: "wrap" }}>
+              <div className="login-action-row">
                 <button
                   type="button"
                   className="btn btn-primary btn-sm"
@@ -251,7 +244,7 @@ export function LoginPage() {
               </div>
 
               {!enrollSecret ? (
-                <div style={{ display: "flex", gap: "10px", flexWrap: "wrap" }}>
+                <div className="login-action-row">
                   <button
                     type="button"
                     className="btn btn-primary"
@@ -307,7 +300,7 @@ export function LoginPage() {
                       onChange={(e) => setEnrollCode(e.target.value)}
                     />
                   </div>
-                  <div style={{ display: "flex", gap: "10px" }}>
+                  <div className="login-action-row">
                     <button type="submit" className="btn btn-primary" disabled={busy}>
                       Verify &amp; Activate Admin MFA
                     </button>
@@ -392,7 +385,7 @@ export function LoginPage() {
                 {busy ? "Signing In..." : "Sign In to Portal"}
               </button>
 
-              <div style={{ display: "flex", justifyContent: "space-between", fontSize: "13px" }}>
+              <div className="login-meta-row">
                 <button
                   type="button"
                   className="btn btn-ghost btn-sm"
@@ -426,7 +419,7 @@ export function LoginPage() {
                   disabled={!firebaseConfigured || busy}
                 />
               </div>
-              <div style={{ display: "flex", gap: "10px" }}>
+              <div className="login-action-row">
                 <button
                   type="submit"
                   className="btn btn-primary"

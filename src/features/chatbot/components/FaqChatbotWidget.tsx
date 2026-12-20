@@ -67,26 +67,13 @@ export function FaqChatbotWidget() {
   }
 
   return (
-    <div
-      style={{
-        position: "fixed",
-        right: "20px",
-        bottom: "20px",
-        zIndex: 60,
-        maxWidth: "calc(100vw - 32px)",
-      }}
-    >
+    <div className="faq-widget-root">
       {!open ? (
         <button
           type="button"
-          className="btn btn-primary"
+          className="btn btn-primary faq-launcher-btn"
           onClick={() => setOpen(true)}
           aria-label="Open School FAQ Assistant"
-          style={{
-            borderRadius: "3px",
-            padding: "11px 16px",
-            border: "1px solid var(--color-navy-dark)",
-          }}
         >
           <MessageSquare size={17} />
           <span>School FAQ</span>
@@ -94,17 +81,7 @@ export function FaqChatbotWidget() {
       ) : (
         <section
           aria-label="Thiruvalluvar Vidhyashram Approved FAQ Assistant"
-          className="wing-panel-animated"
-          style={{
-            width: "min(390px, calc(100vw - 24px))",
-            height: "min(540px, calc(100vh - 96px))",
-            background: "var(--color-surface)",
-            border: "1px solid var(--color-navy)",
-            borderRadius: "3px",
-            display: "flex",
-            flexDirection: "column",
-            overflow: "hidden",
-          }}
+          className="wing-panel-animated faq-panel"
         >
           {/* Header */}
           <div

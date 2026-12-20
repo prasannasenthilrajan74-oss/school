@@ -40,17 +40,8 @@ export function GalleryPage() {
 
       <section className="section">
         <div className="container">
-          <div
-            style={{
-              display: "flex",
-              flexWrap: "wrap",
-              justifyContent: "space-between",
-              alignItems: "center",
-              gap: "12px",
-              marginBottom: "28px",
-            }}
-          >
-            <div style={{ display: "flex", flexWrap: "wrap", gap: "8px" }}>
+          <div className="filter-toolbar">
+            <div className="filter-chip-row">
               {(
                 [
                   ["all", "All Photographs"],
@@ -114,38 +105,14 @@ export function GalleryPage() {
           role="dialog"
           aria-modal="true"
           aria-label={activeAsset.caption}
+          className="lightbox-backdrop"
           onClick={() => setActiveAsset(null)}
-          style={{
-            position: "fixed",
-            inset: 0,
-            zIndex: 100,
-            background: "rgba(9, 23, 48, 0.9)",
-            display: "flex",
-            alignItems: "center",
-            justifyContent: "center",
-            padding: "24px",
-          }}
         >
           <div
+            className="lightbox-dialog"
             onClick={(e) => e.stopPropagation()}
-            style={{
-              background: "#fff",
-              borderRadius: "3px",
-              maxWidth: "860px",
-              width: "100%",
-              overflow: "hidden",
-              border: "1px solid var(--color-border-strong)",
-            }}
           >
-            <div
-              style={{
-                display: "flex",
-                justifyContent: "space-between",
-                alignItems: "center",
-                padding: "14px 18px",
-                borderBottom: "1px solid var(--color-border)",
-              }}
-            >
+            <div className="lightbox-header">
               <strong style={{ color: "var(--color-navy)" }}>{activeAsset.caption}</strong>
               <button
                 type="button"
@@ -159,12 +126,7 @@ export function GalleryPage() {
             <img
               src={activeAsset.src}
               alt={activeAsset.alt}
-              style={{
-                width: "100%",
-                maxHeight: "74vh",
-                objectFit: "contain",
-                background: "#0f1722",
-              }}
+              className="lightbox-image"
             />
           </div>
         </div>

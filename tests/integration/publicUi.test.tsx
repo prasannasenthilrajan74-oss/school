@@ -7,6 +7,7 @@ import { FaqChatbotWidget } from "../../src/features/chatbot/components/FaqChatb
 import { EnquiryForm } from "../../src/features/enquiries/components/EnquiryForm";
 import { HomePage } from "../../src/pages/public/HomePage";
 import { ContactPage } from "../../src/pages/public/ContactPage";
+import { GalleryPage } from "../../src/pages/public/GalleryPage";
 import { MandatoryDisclosurePage } from "../../src/pages/public/MandatoryDisclosurePage";
 
 describe("Public UI Integration", () => {
@@ -129,5 +130,34 @@ describe("Public UI Integration", () => {
     expect(
       screen.getByRole("link", { name: /Open in Google Maps/i })
     ).toBeInTheDocument();
+  });
+
+  it("applies mobile-responsive containers and removes rigid inline hero heights", () => {
+    const { container: homeContainer } = render(
+      <MemoryRouter>
+        <HomePage />
+      </MemoryRouter>
+    );
+    const heroImg = homeContainer.querySelector(".hero-photo-mat img") as HTMLImageElement | null;
+    expect(heroImg).not.toBeNull();
+    expect(heroImg?.style.minHeight).toBe("");
+
+    const { container: disclosureContainer } = render(
+      <MemoryRouter>
+        <MandatoryDisclosurePage />
+      </MemoryRouter>
+    );
+    expect(disclosureContainer.querySelectorAll(".data-table-kv").length).toBe(2);
+
+    const { container: galleryContainer } = render(
+      <MemoryRouter>
+        <GalleryPage />
+      </MemoryRouter>
+    );
+    expect(galleryContainer.querySelector(".filter-toolbar")).not.toBeNull();
+    expect(galleryContainer.querySelector(".filter-chip-row")).not.toBeNull();
+    const firstGalleryItem = within(galleryContainer).getAllByRole("button")[4];
+    fireEvent.click(firstGalleryItem);
+    expect(screen.getByRole("dialog")).toHaveClass("lightbox-backdrop");
   });
 });

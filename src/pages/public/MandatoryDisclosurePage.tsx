@@ -21,10 +21,10 @@ export function MandatoryDisclosurePage() {
               A. General Information
             </h2>
             <div className="table-wrap">
-              <table className="data-table">
+              <table className="data-table data-table-kv">
                 <tbody>
                   <tr>
-                    <th style={{ width: "34%" }}>Name of the School</th>
+                    <th className="table-col-label">Name of the School</th>
                     <td>{SCHOOL_INFO.fullName}</td>
                   </tr>
                   <tr>
@@ -68,10 +68,10 @@ export function MandatoryDisclosurePage() {
               B. Teaching Staff Summary (CBSE Record)
             </h2>
             <div className="table-wrap">
-              <table className="data-table">
+              <table className="data-table data-table-kv">
                 <tbody>
                   <tr>
-                    <th style={{ width: "34%" }}>Principal</th>
+                    <th className="table-col-label">Principal</th>
                     <td>{SCHOOL_INFO.leadership[2].name}</td>
                   </tr>
                   <tr>

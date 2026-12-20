@@ -36,7 +36,7 @@ export function FacilitiesPage() {
 
       <section className="section">
         <div className="container">
-          <div style={{ display: "flex", flexWrap: "wrap", gap: "8px", marginBottom: "28px" }}>
+          <div className="filter-chip-row" style={{ marginBottom: "28px" }}>
             {FACILITY_CATEGORIES.map((category) => (
               <button
                 key={category}

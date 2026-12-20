@@ -11,18 +11,7 @@ export function CampusMapPlaceholder() {
       style={{ padding: 0, overflow: "hidden" }}
       aria-label="Campus location map placeholder"
     >
-      <div
-        style={{
-          padding: "16px 22px",
-          borderBottom: "1px solid var(--color-border)",
-          display: "flex",
-          flexWrap: "wrap",
-          justifyContent: "space-between",
-          alignItems: "center",
-          gap: "12px",
-          background: "var(--color-surface)",
-        }}
-      >
+      <div className="map-card-header">
         <div>
           <span className="meta-label" style={{ marginBottom: "2px" }}>
             MAP PLACEHOLDER · SCHEMATIC PREVIEW
@@ -213,19 +202,7 @@ export function CampusMapPlaceholder() {
         </svg>
       </div>
 
-      <div
-        style={{
-          padding: "12px 22px",
-          background: "var(--color-surface-muted)",
-          display: "flex",
-          flexWrap: "wrap",
-          justifyContent: "space-between",
-          alignItems: "center",
-          gap: "10px",
-          fontSize: "13px",
-          color: "var(--color-ink-muted)",
-        }}
-      >
+      <div className="map-card-footer">
         <span style={{ display: "inline-flex", alignItems: "center", gap: "7px" }}>
           <MapPin size={15} color="var(--color-accent)" />
           {SCHOOL_INFO.address.full}

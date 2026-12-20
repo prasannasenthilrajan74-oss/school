@@ -136,9 +136,9 @@ export function DashboardPage() {
   return (
     <div className="app-shell">
       <header className="site-header">
-        <div className="container site-header-inner">
-          <div style={{ display: "flex", alignItems: "center", gap: "12px" }}>
-            <span className="brand-crest-frame" style={{ width: "40px", height: "40px" }}>
+        <div className="container site-header-inner dashboard-header-inner">
+          <div className="dashboard-brand">
+            <span className="dashboard-crest-wrap">
               <img
                 className="brand-crest"
                 src="/images/school/school-crest-logo.jpg"
@@ -160,7 +160,7 @@ export function DashboardPage() {
             </div>
           </div>
 
-          <div style={{ display: "flex", alignItems: "center", gap: "10px", flexWrap: "wrap" }}>
+          <div className="dashboard-actions">
             <Link className="btn btn-outline btn-sm" to="/">
               Public Website
             </Link>
@@ -288,8 +288,7 @@ export function DashboardPage() {
                 </div>
 
                 <select
-                  className="form-select"
-                  style={{ width: "180px" }}
+                  className="form-select dashboard-status-select"
                   value={statusFilter}
                   onChange={(e) => setStatusFilter(e.target.value)}
                   aria-label="Filter by status"

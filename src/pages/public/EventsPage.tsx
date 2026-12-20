@@ -33,17 +33,8 @@ export function EventsPage() {
 
       <section className="section">
         <div className="container">
-          <div
-            style={{
-              display: "flex",
-              flexWrap: "wrap",
-              justifyContent: "space-between",
-              alignItems: "center",
-              gap: "12px",
-              marginBottom: "28px",
-            }}
-          >
-            <div style={{ display: "flex", flexWrap: "wrap", gap: "8px" }}>
+          <div className="filter-toolbar">
+            <div className="filter-chip-row">
               {EVENT_CATEGORIES.map((category) => (
                 <button
                   key={category}
