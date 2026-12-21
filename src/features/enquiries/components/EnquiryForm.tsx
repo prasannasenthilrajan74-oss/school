@@ -9,6 +9,10 @@ import {
   type EnquiryValidationErrors,
 } from "../utils/validation";
 import { submitEnquiry } from "../services/enquiryApi";
+import type { CreateEnquiryPayload } from "../types/enquiry.types";
+
+type EnquiryField = keyof EnquiryValidationErrors;
+type EnquiryValues = Omit<CreateEnquiryPayload, "source" | "captchaToken" | "appCheckToken" | "websiteHoneypot">;
 
 interface EnquiryFormProps {
   source: EnquirySource;
@@ -33,6 +37,7 @@ export function EnquiryForm({
   const [websiteHoneypot, setWebsiteHoneypot] = useState("");
 
   const [errors, setErrors] = useState<EnquiryValidationErrors>({});
+  const [touchedFields, setTouchedFields] = useState<Set<EnquiryField>>(() => new Set());
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [submitResult, setSubmitResult] = useState<{
     type: "success" | "error";
@@ -41,22 +46,45 @@ export function EnquiryForm({
     enquiryCode?: string;
   } | null>(null);
 
+  const validationValues: EnquiryValues = {
+    guardianName,
+    mobileNumber,
+    classApplyingFor,
+    academicYear,
+    message,
+    privacyConsent,
+  };
+
+  /** Validates one field while preserving errors already shown for other fields. */
+  function validateField(field: EnquiryField, values: EnquiryValues = validationValues) {
+    const messageForField = validateEnquiryForm(values)[field];
+    setErrors((currentErrors) => {
+      const nextErrors = { ...currentErrors };
+      if (messageForField) nextErrors[field] = messageForField;
+      else delete nextErrors[field];
+      return nextErrors;
+    });
+  }
+
+  /** Marks a field as visited and gives immediate feedback when it is left. */
+  function handleFieldBlur(field: EnquiryField) {
+    setTouchedFields((currentFields) => new Set(currentFields).add(field));
+    validateField(field);
+  }
+
   /** Validates locally, submits the enquiry, and reports the result accessibly. */
   async function handleSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
     setSubmitResult(null);
 
-    const validationErrors = validateEnquiryForm({
-      guardianName,
-      mobileNumber,
-      classApplyingFor,
-      academicYear,
-      message,
-      privacyConsent,
-    });
+    const validationErrors = validateEnquiryForm(validationValues);
 
     if (Object.keys(validationErrors).length > 0) {
       setErrors(validationErrors);
+      const firstInvalidField = Object.keys(validationErrors)[0] as EnquiryField;
+      event.currentTarget
+        .querySelector<HTMLElement>(`[name="${firstInvalidField}"]`)
+        ?.focus();
       return;
     }
 
@@ -172,12 +200,21 @@ export function EnquiryForm({
               placeholder="e.g., Priya Ramanathan"
               className={errors.guardianName ? "form-input has-error" : "form-input"}
               value={guardianName}
-              onChange={(e) => setGuardianName(e.target.value)}
+              onChange={(e) => {
+                const value = e.target.value;
+                setGuardianName(value);
+                if (touchedFields.has("guardianName")) {
+                  validateField("guardianName", { ...validationValues, guardianName: value });
+                }
+              }}
+              onBlur={() => handleFieldBlur("guardianName")}
               aria-invalid={Boolean(errors.guardianName)}
+              aria-describedby={errors.guardianName ? `guardianName-error-${source}` : undefined}
+              required
               maxLength={100}
             />
             {errors.guardianName && (
-              <span className="field-error">{errors.guardianName}</span>
+              <span id={`guardianName-error-${source}`} className="field-error" role="alert">{errors.guardianName}</span>
             )}
           </div>
 
@@ -194,14 +231,23 @@ export function EnquiryForm({
               placeholder="+91 98XXX XXXXX"
               className={errors.mobileNumber ? "form-input has-error" : "form-input"}
               value={mobileNumber}
-              onChange={(e) => setMobileNumber(e.target.value)}
+              onChange={(e) => {
+                const value = e.target.value;
+                setMobileNumber(value);
+                if (touchedFields.has("mobileNumber")) {
+                  validateField("mobileNumber", { ...validationValues, mobileNumber: value });
+                }
+              }}
+              onBlur={() => handleFieldBlur("mobileNumber")}
               aria-invalid={Boolean(errors.mobileNumber)}
+              aria-describedby={errors.mobileNumber ? `mobileNumber-error-${source}` : `mobileNumber-hint-${source}`}
+              required
               maxLength={18}
             />
             {errors.mobileNumber ? (
-              <span className="field-error">{errors.mobileNumber}</span>
+              <span id={`mobileNumber-error-${source}`} className="field-error" role="alert">{errors.mobileNumber}</span>
             ) : (
-              <span className="field-hint">10-digit Indian mobile number</span>
+              <span id={`mobileNumber-hint-${source}`} className="field-hint">10-digit Indian mobile number</span>
             )}
           </div>
 
@@ -214,8 +260,17 @@ export function EnquiryForm({
               name="classApplyingFor"
               className={errors.classApplyingFor ? "form-select has-error" : "form-select"}
               value={classApplyingFor}
-              onChange={(e) => setClassApplyingFor(e.target.value)}
+              onChange={(e) => {
+                const value = e.target.value;
+                setClassApplyingFor(value);
+                if (touchedFields.has("classApplyingFor")) {
+                  validateField("classApplyingFor", { ...validationValues, classApplyingFor: value });
+                }
+              }}
+              onBlur={() => handleFieldBlur("classApplyingFor")}
               aria-invalid={Boolean(errors.classApplyingFor)}
+              aria-describedby={errors.classApplyingFor ? `classApplyingFor-error-${source}` : undefined}
+              required
             >
               <option value="">Select class / grade</option>
               {SCHOOL_INFO.admissionsClassOptions.map((cls) => (
@@ -225,7 +280,7 @@ export function EnquiryForm({
               ))}
             </select>
             {errors.classApplyingFor && (
-              <span className="field-error">{errors.classApplyingFor}</span>
+              <span id={`classApplyingFor-error-${source}`} className="field-error" role="alert">{errors.classApplyingFor}</span>
             )}
           </div>
 
@@ -238,8 +293,17 @@ export function EnquiryForm({
               name="academicYear"
               className={errors.academicYear ? "form-select has-error" : "form-select"}
               value={academicYear}
-              onChange={(e) => setAcademicYear(e.target.value)}
+              onChange={(e) => {
+                const value = e.target.value;
+                setAcademicYear(value);
+                if (touchedFields.has("academicYear")) {
+                  validateField("academicYear", { ...validationValues, academicYear: value });
+                }
+              }}
+              onBlur={() => handleFieldBlur("academicYear")}
               aria-invalid={Boolean(errors.academicYear)}
+              aria-describedby={errors.academicYear ? `academicYear-error-${source}` : undefined}
+              required
             >
               {SCHOOL_INFO.academicYearOptions.map((year) => (
                 <option key={year} value={year}>
@@ -248,7 +312,7 @@ export function EnquiryForm({
               ))}
             </select>
             {errors.academicYear && (
-              <span className="field-error">{errors.academicYear}</span>
+              <span id={`academicYear-error-${source}`} className="field-error" role="alert">{errors.academicYear}</span>
             )}
           </div>
 
@@ -263,14 +327,23 @@ export function EnquiryForm({
               placeholder="What would you like to know about admissions or campus visits?"
               className={errors.message ? "form-textarea has-error" : "form-textarea"}
               value={message}
-              onChange={(e) => setMessage(e.target.value)}
+              onChange={(e) => {
+                const value = e.target.value;
+                setMessage(value);
+                if (touchedFields.has("message")) {
+                  validateField("message", { ...validationValues, message: value });
+                }
+              }}
+              onBlur={() => handleFieldBlur("message")}
               aria-invalid={Boolean(errors.message)}
+              aria-describedby={errors.message ? `message-error-${source}` : `message-hint-${source}`}
+              required
               maxLength={1500}
             />
             {errors.message ? (
-              <span className="field-error">{errors.message}</span>
+              <span id={`message-error-${source}`} className="field-error" role="alert">{errors.message}</span>
             ) : (
-              <span className="field-hint">{message.length}/1500 characters</span>
+              <span id={`message-hint-${source}`} className="field-hint">{message.length}/1500 characters</span>
             )}
           </div>
 
@@ -278,9 +351,19 @@ export function EnquiryForm({
             <label className="consent-box">
               <input
                 type="checkbox"
+                name="privacyConsent"
                 checked={privacyConsent}
-                onChange={(e) => setPrivacyConsent(e.target.checked)}
+                onChange={(e) => {
+                  const value = e.target.checked;
+                  setPrivacyConsent(value);
+                  if (touchedFields.has("privacyConsent")) {
+                    validateField("privacyConsent", { ...validationValues, privacyConsent: value });
+                  }
+                }}
+                onBlur={() => handleFieldBlur("privacyConsent")}
                 aria-invalid={Boolean(errors.privacyConsent)}
+                aria-describedby={errors.privacyConsent ? `privacyConsent-error-${source}` : undefined}
+                required
               />
               <span>
                 I consent to {SCHOOL_INFO.fullName} storing and using the submitted
@@ -296,7 +379,7 @@ export function EnquiryForm({
               </span>
             </label>
             {errors.privacyConsent && (
-              <span className="field-error">{errors.privacyConsent}</span>
+              <span id={`privacyConsent-error-${source}`} className="field-error" role="alert">{errors.privacyConsent}</span>
             )}
           </div>
 
